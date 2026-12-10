@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tts_webui_extension.karafan"
+version = "0.1.0"
+description = "KaraFan separates a song into vocals and music (clean vocals for training data)"
+readme = "README.md"
+authors = [
+    {name = "rsxdalv"}
+]
+requires-python = ">=3.10"
+license = {text = "MIT"}
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    # torch is NOT listed : TTS WebUI installs the CUDA build of torch in the extension's environment
+    # (a plain "pip install torch" on Windows would be the CPU build).
+    # TODO : point at "@master" once https://github.com/rsxdalv/tts-webui.KaraFan/pull/1 is merged.
+    "karafan @ git+https://github.com/rsxdalv/tts-webui.KaraFan@copilot/convert-to-python-project",
+    "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/rsxdalv/tts_webui_extension.karafan"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+# tts_webui_extension is a namespace package shared by all the extensions
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

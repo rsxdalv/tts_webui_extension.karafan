@@ -1,0 +1,1 @@
+# KaraFan extension
